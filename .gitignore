@@ -1,0 +1,11 @@
+# Local secrets, exported databases and machine-specific artifacts
+.env
+.env.*
+*.bak
+*.mdf
+*.ldf
+*.abf
+*.pbix.tmp
+*.pbit.tmp
+.DS_Store
+Thumbs.db

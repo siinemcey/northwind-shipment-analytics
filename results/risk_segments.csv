@@ -1,0 +1,5 @@
+risk_tier,total_orders,shipped_orders,late_orders,unshipped_orders,late_shipment_rate
+Low,43,41,0,2,0.00000000
+Medium,505,492,17,13,0.03455285
+High,255,249,16,6,0.06425703
+Very high,27,27,4,0,0.14814815
