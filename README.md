@@ -69,7 +69,9 @@ The proposed actions have not been implemented or measured as real operational i
 
 ## Power BI report
 
-The original four-page Power BI report was developed as part of this project. Its PBIX is not currently included in the public repository: imported records and connection settings must be checked in Power BI Desktop before release.
+**[Download the interactive Power BI report](power-bi/Northwind_Professional.pbix)** · [Read the English Medium case study](https://medium.com/@siinemceylan/analyzing-shipment-delays-with-sql-and-power-bi-a-northwind-case-study-16f333650f84)
+
+The portfolio edition contains the four redesigned report pages, 10 DAX measures, and an import-mode semantic model with embedded Northwind sample data. The original remote SQL connection was replaced with local embedded snapshots, so the PBIX can be opened and refreshed without access to the training server. Contact/address fields not needed for the analysis were cleared; standard sample employee names and analytical geographic fields remain. The owner opened and refreshed the redesigned report in Power BI Desktop, and the saved PBIX was independently inspected for source settings, embedded records and the core KPI counts. Monetary values use the sample data's units; no currency conversion was performed.
 
 | Page | Focus |
 | --- | --- |
@@ -86,6 +88,7 @@ sql/02_reviewed_key_queries.sql # Readable English key-query walkthrough, with s
 results/overall_kpis.csv        # Recorded KPI counts and calculated rate
 results/risk_segments.csv       # Recorded risk-tier results
 assets/risk-tier-late-shipment-rate.png
+power-bi/Northwind_Professional.pbix # Offline interactive Power BI report
 docs/validation-notes.md        # Reproduction limits, review notes and publication checks
 scripts/plot_recorded_results.py # Optional AI-assisted chart helper (matplotlib)
 ```
@@ -96,10 +99,10 @@ scripts/plot_recorded_results.py # Optional AI-assisted chart helper (matplotlib
 2. Connect to the Northwind database. The provided project uses `Orders`, `OrderDetails`, `Customers`, `Employees`, `Shippers`, `Products` and `Categories`. Some Northwind distributions use `[Order Details]` rather than `OrderDetails`; verify the table names and schema and adapt the references if necessary.
 3. Execute `sql/01_original_analysis.sql` in sections to reproduce the original coursework. Use `sql/02_reviewed_key_queries.sql` for the selected, English-commented walkthrough; it creates a session-local temporary order-level table, not permanent tables.
 4. Compare the counts with the CSVs in `results/`. Dataset versions and filters may produce different results. Inspect missing dates, unmatched order details and nonstandard lead times.
-5. When the Power BI file is available after publication checks, open it separately, configure its local sample data source if refreshing, and reconcile its KPI cards with SQL outputs.
+5. Download `power-bi/Northwind_Professional.pbix` and open it in a recent Power BI Desktop version. Use **Refresh** to recalculate the report from embedded sample data (no remote SQL server is required). Clear any filters and reconcile the headline KPIs with the SQL outputs.
 
-The raw database is not redistributed. The original PBIX is held back pending a local check of its data source and imported data. See the [validation notes](docs/validation-notes.md).
+A redacted sample-data snapshot is embedded in the public PBIX. The original server-connected PBIX and a full raw database export are not provided. See the [validation notes](docs/validation-notes.md).
 
 ## Project context
 
-Developed during the Miuul Data Analytics Bootcamp. Original SQL and Power BI work: Sinem Ceylan. Repository documentation, presentation chart and the separate reviewed-query walkthrough were prepared with AI-assisted editing from the existing project and recorded outputs.
+Developed during the Miuul Data Analytics Bootcamp. Original SQL and Power BI work: Sinem Ceylan. Repository documentation, presentation chart, separate reviewed-query walkthrough, and report layout/offline preparation were completed with AI-assisted editing from the existing project and recorded outputs.

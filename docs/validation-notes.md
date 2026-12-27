@@ -2,10 +2,11 @@
 
 ## Evidence and checks
 
-- Original input files: `SQL PROJECT-SINEMCEYLAN.sql` (24 numbered business questions) and `Sinem Ceylan-Northwind.pbix` (four page definitions, verified in the file archive). The original SQL was copied byte-for-byte into this repository; the original PBIX is retained separately and not included in this public release pending the checks below.
+- Original input files: `SQL PROJECT-SINEMCEYLAN.sql` (24 numbered business questions) and `Sinem Ceylan-Northwind.pbix` (four page definitions, verified in the file archive). The original SQL was copied byte-for-byte into this repository; the original server-connected PBIX is retained separately. The public portfolio edition is `power-bi/Northwind_Professional.pbix`.
 - The source KPI and risk-tier counts were recorded in the project document **Northwind_Yonetici_Ozeti(1).docx**, dated 12 October 2026, and the original SQL comments in Q18, Q20 and Q24 supply additional reported results.
 - Arithmetic checks: tier totals sum to 830 orders, 809 shipped, 37 late and 21 unshipped. Recomputed tier rates match the documented rounded values. The rate denominators are shipped orders. High/very-high combined = 276 shipped and 20 late; 20/37 = 54.05%; 276/809 = 34.12%; 4/27 divided by 37/809 = 3.239.
-- The Power BI archive passed structural checks and the page titles were read. The compressed semantic model and actual visual outputs were **not** rendered or independently queried here; Power BI Desktop and the SQL Server dataset are needed for that validation.
+- Final PBIX review (27 December 2026): the owner opened all four redesigned pages in Power BI Desktop and refreshed the model. The saved PBIX archive and report JSON were parsed and the imported semantic model was inspected independently: 23 tables, 10 DAX measures, 20 relationships, 13 embedded source snapshots, and 2 derived Power Query queries. The source data-source metadata is empty; the original SQL endpoint and recognizable credential assignments were not found in the scanned archive, source expressions or metadata.
+- The embedded snapshots and imported tables were checked for cleared contact/address fields; employee birth dates were generalized to the year and standard Northwind sample employee names were retained. The model returned 830 orders, 809 shipped orders, 37 late shipments, 2,155 order lines, 91 customers and net sales of 1,265,793.04 sample units. The LSR recalculates to 4.57%. This review does not claim exhaustive security certification or independent execution of the SQL Server coursework.
 - The reviewed key-query walkthrough is provided separately from the original work. It received a static logic review; it has not been executed on SQL Server in this environment. Its outputs on a local dataset must be reconciled with the recorded results before making new quantitative claims.
 
 ## Review findings
@@ -21,8 +22,8 @@
 
 ## Publication and reproduction checklist
 
-- Open the PBIX locally and verify that imported records are from the Northwind sample dataset only. Inspect Power Query **Data source settings** and M queries for personal/company server names, private paths, tokens or confidential information. The binary model cannot be fully audited here. If any issue is found, remove sensitive source settings or make a safe sample report copy, then export or upload that copy. Do not upload former-employer data.
+- Completed for the public portfolio copy: offline embedded sample data, source metadata and the specified redactions checked as described above. Recheck after any future data source change; never publish employer data or credentials.
 - Run the reviewed queries and reconcile the results with SQL Q23–24. If the counts differ, document why rather than overwriting the recorded results blindly.
 - If possible, export or capture all four report pages in Power BI Desktop and add authentic screenshots to `assets/`. The current chart is based on the documented risk-tier counts, not a screenshot; do not label it as one.
-- Confirm attribution and any bootcamp/course material sharing permissions. The project SQL was supplied by Sinem; no separate Microsoft dataset export is included. Decide whether to include an explicit license for your own code after checking any applicable course terms.
+- Confirm attribution and any bootcamp/course material sharing permissions. The project SQL was supplied by Sinem; the public PBIX contains a redacted Northwind sample snapshot, not a separate full database export. Decide whether to include an explicit license for your own code after checking any applicable course terms.
 - After publication, open the public repository link in a signed-out browser to ensure the README, chart and SQL are reachable. Add the verified link to the Medium draft, CV and LinkedIn rather than inserting a guessed URL.
